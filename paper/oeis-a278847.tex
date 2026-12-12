@@ -187,7 +187,7 @@ Next, $\mathbb{F}_p^\times$ is cyclic of even order $p - 1$, and $g = \gcd(2r, p
 \[
   P_{\mathrm{half}}(X) = \Bigl(\prod_{\omega \in H_L} (1 + \omega X)\Bigr)^{g/2}.
 \]
-Since $H_L$ consists of the $L$ distinct roots of $T^L - 1$ in $\mathbb{F}_p$ and $\omega \mapsto \omega^{-1}$ permutes $H_L$, substituting $T = -X^{-1}$ (or comparing monic roots of $(-X)^L - 1$) yields $\prod_{\omega \in H_L} (1 + \omega X) = 1 - (-X)^L$. Finally, in characteristic $p$, applying the iterated Frobenius endomorphism $(1 - Y)^{p^{a-1}} = 1 - Y^{p^{a-1}}$ to $Y = (-X)^L$ gives
+Since $H_L$ consists of the $L$ distinct roots of $T^L - 1$ in $\mathbb{F}_p$ and $\omega \mapsto \omega^{-1}$ permutes $H_L$, substituting $T = -X^{-1}$ (or comparing monic roots of $(-X)^L - 1$) yields $\prod_{\omega \in H_L} (1 + \omega X) = 1 - (-X)^L$. (In \texttt{Solution/HalfBlockPoly.lean}, we equivalently fold $g$ cyclic-generator periods across all $p - 1$ units to establish $P_{\mathrm{half}}(X)^2 = (1 - (-X)^L)^g$ in $\mathbb{F}_p[X]$ and rule out $P_{\mathrm{half}}(X) = -(1 - (-X)^L)^{g/2}$ by evaluating at $X = 0$ for odd prime $p$.) Finally, in characteristic $p$, applying the iterated Frobenius endomorphism $(1 - Y)^{p^{a-1}} = 1 - Y^{p^{a-1}}$ to $Y = (-X)^L$ gives
 \[
   P_{\mathrm{half}}(X)^{q p^{a-1}} = \Bigl((1 - (-X)^L)^{p^{a-1}}\Bigr)^{q(g/2)} = \bigl(1 - (-X)^{L p^{a-1}}\bigr)^{q(g/2)}.
 \]
