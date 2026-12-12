@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA278847.conjecture_1",
+    "OeisA278847.dvd_iff_not_prime",
+    "OeisA278847.evenPowMatrix_permanent_dvd_of_composite"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

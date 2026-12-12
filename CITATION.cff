@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it as below."
+title: "Composite-Modulus Divisibility of Half-Order Even-Power Additive Permanents and OEIS A278847"
+type: software
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "Apache-2.0"
+repository-code: "https://github.com/lflowers01/oeis-a278847"
+authors:
+  - family-names: "Flowers"
+    given-names: "Lucas Daniel"
+    affiliation: "Purdue University"
+    email: "lucasdflowers@gmail.com"
+keywords:
+  - "matrix permanent"
+  - "modular congruences"
+  - "elementary symmetric polynomials"
+  - "OEIS A278847"
+  - "Lean 4"
+  - "Mathlib"
+preferred-citation:
+  type: article
+  title: "Composite-Modulus Divisibility of Half-Order Even-Power Additive Permanents and Zhi-Wei Sun's Conjecture on OEIS A278847"
+  authors:
+    - family-names: "Flowers"
+      given-names: "Lucas Daniel"
+  year: 2026
+  url: "https://github.com/lflowers01/oeis-a278847"
