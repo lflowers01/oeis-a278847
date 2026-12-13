@@ -24,13 +24,17 @@ import Solution.CompositeDivisibility
 /-!
 # Solution: Zhi-Wei Sun's Composite-Modulus Permanent Conjecture (OEIS A278847)
 
-This top-level module assembles the four submodule components to prove the three
-`comparator.json` target declarations matching `Challenge.lean`:
+This top-level module imports `OeisA278847.a` from `Solution.Sharpness` together with
+`Solution.AdditivePermanent`, `Solution.HalfBlockPoly`, and `Solution.CompositeDivisibility`
+to prove the three `comparator.json` target declarations matching `Challenge.lean`:
 * `OeisA278847.conjecture_1`
-* `OeisA278847.dvd_iff_not_prime`
+* `OeisA278847.dvd_iff_not_prime` (using `prime_not_dvd_sum_from_poly` and the shared
+  `prime_residue_from_poly` engine for the prime direction)
 * `OeisA278847.evenPowMatrix_permanent_dvd_of_composite`
 
-together with Sun's prime-modulus congruence (`OeisA278847.prime_residue`).
+It also proves the unselected `d = 1` modulo-`p` companion `OeisA278847.prime_residue`
+(Sun, arXiv:2108.07723v7, Corollary 1.1, eq. (1.12); Ma-Zhang, doi:10.5281/zenodo.24484829,
+Corollary 8).
 -/
 
 @[expose] public section
@@ -123,8 +127,9 @@ theorem conjecture_1 (n : ℕ) (hgt : 1 < 2 * n + 1) (hcomp : ¬ Nat.Prime (2 * 
     (2 * n + 1 : ℤ) ∣ a n :=
   evenPowMatrix_permanent_dvd_of_composite 1 (le_refl 1) 1 n hgt hcomp
 
-/-- Sun's prime-modulus congruence (`arXiv:2108.07723v7`, Corollary 1.1, eq. (1.12)):
-Whenever `2n + 1` is prime, `a(n) ≡ (-1)^(n - 1) * 2 * n! (mod 2n + 1)`. -/
+/-- Known `d = 1` modulo-`p` prime congruence (`arXiv:2108.07723v7`, Corollary 1.1, eq. (1.12);
+Ma-Zhang, `doi:10.5281/zenodo.24484829`, Corollary 8): whenever `2n + 1` is prime,
+`a(n) ≡ (-1)^(n - 1) * 2 * n! (mod 2n + 1)`. -/
 theorem prime_residue (n : ℕ) (hp : Nat.Prime (2 * n + 1)) :
     a n ≡ (-1 : ℤ) ^ (n - 1) * 2 * (n.factorial : ℤ) [ZMOD (2 * n + 1 : ℤ)] := by
   have ha_eq : a n =

@@ -24,12 +24,16 @@ public import Solution.AdditivePermanent
 
 This module defines `OeisA278847.a` and establishes companion counterexamples and the
 half-order factorial-coprimality obstruction:
-1. Initial OEIS A278847 terms `a(0)..a(5)` (`a_initial_terms`).
-2. Odd exponent `1` fails composite divisibility at `n = 4` (`12052`, residue `1 mod 9`).
-3. Zero exponent `r = 0` fails composite divisibility at `n = 4` (`384`, residue `6 mod 9`).
-4. Squared modulus `(2n + 1)^2` fails to divide `a(4) = 620964` (`81` does not divide `a(4)`).
-5. For every prime `p ≥ 5` and `(p + 1) / 2 ≤ k ≤ p - 1` at `n = (3p - 1) / 2` (`2n + 1 = 3p`),
-   `k! * (n - k)!` is coprime to `p` (`semiprime_3p_middle_factorial_coprime`).
+1. Initial OEIS A278847 terms `a(0)..a(5)` (`a_initial_terms`, including `a(4) = 620964`).
+2. Odd exponent `1` with weight `d = 1` fails composite divisibility at `n = 4` (`12052`,
+   not divisible by `9`; note `d = 0` gives `576`, which is divisible by `9`).
+3. Zero exponent `r = 0` with weight `d = 1` fails composite divisibility at `n = 4` (`384`,
+   not divisible by `9`).
+4. Strengthening the conclusion to squared modulus `(2n + 1)^2 = 81` fails at `n = 4`:
+   `81` does not divide `a(4)` (`sq_modulus_not_dvd_four`).
+5. Obstruction to uniform termwise factorial divisibility: for every prime `p ≥ 5` and
+   `(p + 1) / 2 ≤ k ≤ p - 1` at `n = (3p - 1) / 2` (`2n + 1 = 3p`), `k! * (n - k)!` is
+   coprime to `p` (`semiprime_3p_middle_factorial_coprime`).
 -/
 
 @[expose] public section
@@ -48,18 +52,20 @@ theorem a_initial_terms :
     [a 0, a 1, a 2, a 3, a 4, a 5] = [1, 2, 41, 3176, 620964, 246796680] := by
   decide +kernel
 
-/-- Odd exponent `1` counterexample at `n = 4` (`2n + 1 = 9`): permanent `12052`. -/
+/-- Odd exponent `1`, weight `d = 1` counterexample at `n = 4` (`2n + 1 = 9`):
+permanent `12052`. -/
 theorem linear_sum_permanent_not_dvd_nine :
     (Matrix.of fun i j : Fin 4 => (i.1 + 1 : ℤ) + (j.1 + 1 : ℤ)).permanent = 12052 ∧
       ¬ ((9 : ℤ) ∣ (Matrix.of fun i j : Fin 4 => (i.1 + 1 : ℤ) + (j.1 + 1 : ℤ)).permanent) := by
   decide +kernel
 
-/-- Zero exponent `r = 0` counterexample at `n = 4` (`2n + 1 = 9`): permanent `384`. -/
+/-- Zero exponent `r = 0`, weight `d = 1` counterexample at `n = 4` (`2n + 1 = 9`):
+permanent `384`. -/
 theorem zero_pow_permanent_not_dvd_nine :
     (evenPowMatrix 0 1 4).permanent = 384 ∧ ¬ ((9 : ℤ) ∣ (evenPowMatrix 0 1 4).permanent) := by
   decide +kernel
 
-/-- Squared modulus `(2n + 1)^2 = 81` counterexample at `n = 4`: `a(4) = 620964`. -/
+/-- Failed squared-modulus strengthening `(2n + 1)^2 = 81` at `n = 4`: `¬ ((81 : ℤ) ∣ a 4)`. -/
 theorem sq_modulus_not_dvd_four :
     ¬ ((81 : ℤ) ∣ a 4) := by
   decide +kernel

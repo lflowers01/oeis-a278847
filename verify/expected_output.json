@@ -1,6 +1,6 @@
 {
   "pass": true,
-  "definitional_isomorphism_checks": 192,
+  "finite_permanent_agreement_checks": 192,
   "oeis_a278847_0_10_match": true,
   "table_1_residues_0_6": [
     0,
@@ -11,11 +11,12 @@
     9,
     3
   ],
-  "biconditional_and_prime_residue_0_100": 101,
+  "biconditional_checks_0_100": 101,
+  "prime_congruence_checks_0_100": 45,
   "composite_even_power_triples_checked": 1404,
   "boundary_counterexamples": {
-    "linear_sum_n4": 12052,
-    "linear_sum_n4_mod_9": 1,
+    "linear_sum_d1_n4": 12052,
+    "linear_sum_d1_n4_mod_9": 1,
     "r0_d1_n4": 384,
     "r0_d1_n4_mod_9": 6,
     "a4": 620964,

@@ -5,17 +5,20 @@ project:
   name: "Composite-modulus divisibility of half-order even-power additive permanents (OEIS A278847)"
   description: >-
     For n ≥ 0, OEIS A278847 defines a(n) = per [i² + j²]_{1 ≤ i, j ≤ n} (with a(0) = 1).
-    On 19 August 2021, Zhi-Wei Sun proved a(n) ≡ (-1)^(n-1) · 2 · n! (mod 2n + 1) for prime
-    2n + 1 and conjectured that (2n + 1) divides a(n) whenever 2n + 1 is composite
-    (Conjecture 1). Unlike full-order (q - 1) × (q - 1) integer additive matrices, whose
-    permanents are divisible by every composite q ≠ 4 via q ∣ k!(q - 1 - k)! (Ma and Zhang,
-    November 2026), half-order n = (q - 1)/2 matrices lack universal factorial divisibility
-    when 2n + 1 = 3p (prime p ≥ 5) and fail divisibility for odd exponents at n = 4. This
-    Lean 4 (v4.36.0, Mathlib v4.36.0) package proves Sun's Conjecture 1
-    (OeisA278847.conjecture_1), the all-n primality criterion
-    (2n + 1) ∣ a(n) ↔ ¬ Prime(2n + 1) (OeisA278847.dvd_iff_not_prime), and the
-    two-parameter generalization (2n + 1) ∣ per [i^(2r) + d·j^(2r)]_{1 ≤ i, j ≤ n} for all
-    integers r ≥ 1, d ∈ ℤ, and composite 2n + 1
+    In a comment dated 19 August 2021 on OEIS A278847, Zhi-Wei Sun reported that
+    a(n) ≡ (-1)^(n-1) · 2 · n! (mod 2n + 1) whenever 2n + 1 is prime (proved in
+    arXiv:2108.07723v7, Corollary 1.1, eq. (1.12)) and conjectured that (2n + 1) divides
+    a(n) whenever 2n + 1 is composite (Conjecture 1). Unlike full-order (q - 1) × (q - 1)
+    integer additive matrices, whose permanents are divisible by every composite q ≠ 4 via
+    uniform factorial divisibility q ∣ k!(q - 1 - k)! (Ma and Zhang, November 2026),
+    half-order n = (q - 1)/2 matrices fail uniform termwise factorial divisibility when
+    2n + 1 = 3p (prime p ≥ 5) and fail composite divisibility at n = 4 for odd exponent 1
+    with weight d = 1 (per [i + j]_{1 ≤ i, j ≤ 4} = 12052 ≡ 1 (mod 9)). This Lean 4
+    (v4.36.0, Mathlib v4.36.0) package proves Sun's composite-modulus Conjecture 1
+    ((2n + 1) ∣ a(n) whenever 2n + 1 is composite, OeisA278847.conjecture_1), the all-n
+    primality criterion (2n + 1) ∣ a(n) ↔ ¬ Prime(2n + 1) (OeisA278847.dvd_iff_not_prime),
+    and the two-parameter generalization (2n + 1) ∣ per [i^(2r) + d·j^(2r)]_{1 ≤ i, j ≤ n}
+    for all integers r ≥ 1, d ∈ ℤ, and composite 2n + 1
     (OeisA278847.evenPowMatrix_permanent_dvd_of_composite).
   authors:
     - "Lucas Daniel Flowers"
@@ -44,42 +47,44 @@ sources:
     author_endorsement: "participated"
     note: >-
       Companion research manuscript co-released in this repository snapshot (12 December
-      2026; not a prior external publication), written with assistance from Google
-      Antigravity (gemini-4-carbon, Google DeepMind) under the direction of Lucas Daniel
-      Flowers. comparator.json selects OeisA278847.conjecture_1,
+      2026; not a prior external publication) supplying the proof of Sun's composite-modulus
+      conjecture (separate from OEIS A278847 below, which is the source of the conjecture
+      statement) and its two-parameter (r, d) even-power generalization, written with
+      assistance from Google Antigravity (gemini-4-carbon, Google DeepMind) under the
+      direction of Lucas Daniel Flowers. comparator.json selects OeisA278847.conjecture_1,
       OeisA278847.dvd_iff_not_prime, and OeisA278847.evenPowMatrix_permanent_dvd_of_composite
-      in Solution.lean (which also proves prime_residue), while internal helper modules in
-      Solution/ prove Lemma 3.1 (permanent_add_eq_sum_coeff over arbitrary commutative
-      rings), Lemma 3.2 (evenPowGenPolyMod_eq in Polynomial (ZMod p)), the
-      polynomial-parameterized composite and prime engines, the n = 4 boundary
-      counterexamples (12052, 384, 620964), and Proposition 4.1
-      (semiprime_3p_middle_factorial_coprime).
+      in Solution.lean, which imports OeisA278847.a from Solution/Sharpness.lean together
+      with Solution/AdditivePermanent.lean, Solution/HalfBlockPoly.lean, and
+      Solution/CompositeDivisibility.lean.
   - title: "Arithmetic properties of some permanents"
     authors:
       - "Zhi-Wei Sun"
     id: "https://arxiv.org/abs/2108.07723v7"
     type: "paper"
-    location: "Theorem 1.2(ii), eq. (1.9), and Corollary 1.1, eq. (1.12)"
+    location: "v1 posted 17 August 2021; v7 dated 6 June 2022: Lemma 2.2, eq. (2.5); Theorem 1.2(ii), eq. (1.9); and Corollary 1.1, eq. (1.12)"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Proves per [j² + d·k²]_{1 ≤ j,k ≤ (p-1)/2} ≡ (-1)^((p+1)/2) (1 + (d/p)) ((p-1)/2)! (mod p)
-      for odd primes p ∤ d. Solution/CompositeDivisibility.lean proves the
-      polynomial-parameterized Wilson-theorem engine (prime_residue_from_poly), which
-      top-level Solution.lean combines with Lemma 3.2 (Solution/HalfBlockPoly.lean) to
-      establish prime_residue and the prime-modulus direction of
-      OeisA278847.dvd_iff_not_prime.
+      Establishes the prime-modulus square-coefficient congruences in Lemma 2.2, eq. (2.5),
+      the modulo-p² permanent congruence for primes p > 3 with p ∤ d in Theorem 1.2(ii),
+      eq. (1.9), and per [j² + d·k²]_{1 ≤ j,k ≤ (p-1)/2} ≡ (-1)^((p+1)/2) (1 + (d/p))
+      ((p-1)/2)! (mod p) for odd primes p ∤ d in Corollary 1.1, eq. (1.12). The present
+      formalization adapts the d = 1 modulo-p case in Solution/HalfBlockPoly.lean
+      (evenPowGenPolyMod_prime_r1) and Solution/CompositeDivisibility.lean
+      (prime_residue_from_poly, prime_not_dvd_sum_from_poly) for the prime direction of
+      OeisA278847.dvd_iff_not_prime and the unselected companion OeisA278847.prime_residue.
   - title: "A determinantal identity for the permanent of a rank 2 matrix"
     authors:
       - "Adam W. Marcus"
     id: "https://arxiv.org/abs/2108.02528v1"
     type: "paper"
-    location: "Lemma 4, pp. 5-6"
+    location: "Lemma 4, pp. 5-6 (5 August 2021)"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Establishes the symmetric-polynomial subset-bijection expansion of rank-two permanents,
-      adapted over arbitrary commutative rings in Solution/AdditivePermanent.lean.
+      Proves the elementary-symmetric-polynomial permanent expansion for real matrices with
+      entries 1 + u_i v_j and supplies the subset-image permutation-counting antecedent
+      adapted in Solution/AdditivePermanent.lean.
   - title: "Alternative proofs for Sun's difference-permanent conjectures and Kunisky-Spielman-Yu's sign identity"
     authors:
       - "Haobo Ma"
@@ -87,13 +92,17 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24484829"
     type: "paper"
     location: "Version v2 (23 November 2026; v1 dated 17 November 2026; concept DOI https://doi.org/10.5281/zenodo.24484828): Lemma 1, Theorem 2, Corollary 4, Corollary 8, and Section 5 table (p. 6)"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Proves universal composite divisibility at full order q - 1 = 2n via q ∣ r!(q - 1 - r)!,
-      gives an alternative proof of Sun's prime congruence for A278847 (Corollary 8), and
-      explicitly records in Section 5 (p. 6) that OEIS A278847 Conjecture 1 at half-order
-      (q - 1)/2 is not covered because its dimension differs from Corollary 4.
+      States the commutative-ring additive permanent formula per [x_i + y_j] = ∑_{k=0}^n
+      k!(n - k)! e_k(x) e_{n-k}(y) (Lemma 1, formalized in Solution/AdditivePermanent.lean),
+      proves the universal order-(q - 1) composite divisibility classification and converse
+      for composite q ≠ 4 (Theorem 2 and Corollary 4), gives the intermediate-vanishing,
+      endpoint, and Wilson-theorem proof of Sun's prime congruence for A278847 (Corollary 8,
+      adapted in Solution/CompositeDivisibility.lean), and records in Section 5 (p. 6) that
+      OEIS A278847 Conjecture 1 at half-order (q - 1)/2 is not covered because its dimension
+      differs from Corollary 4.
   - title: "Restricted reciprocal-permutation sums and hollow Cauchy matrices"
     id: "https://principia-math.com/api/ws/files/717c8b15313acf843e72f1d4de42b264"
     type: "web discussion"
@@ -115,23 +124,31 @@ sources:
         role: "formula contributor"
     id: "https://oeis.org/A278847"
     type: "web discussion"
-    location: "COMMENTS (Zhi-Wei Sun, 19 August 2021, Conjecture 1) and FORMULA (Vladeta Jovovic, 25 October 2026; revision 47, 26 October 2026)"
-    relationship: "background"
+    location: "COMMENTS (Zhi-Wei Sun, comment dated 19 August 2021, Conjecture 1) and FORMULA (Vladeta Jovovic, 25 October 2026); JSON endpoint https://oeis.org/search?q=id:A278847&fmt=json retrieved 12 December 2026 (revision 47, timestamp 2026-10-26T06:48:15-04:00, 2,425 bytes, SHA-256 6ab057d70ad7b168324e4f56b07a494d9d1c93e0d61fb2028fbeb9b5b7d2f38a)"
+    relationship: "other"
     author_endorsement: "not-contacted"
     note: >-
-      Source OEIS entry defining a(n) = per [i² + j²]_{1 ≤ i,j ≤ n} and stating Sun's
-      Conjecture 1. Because OEIS is a live database, no priority claim is made from entry
-      metadata.
+      Primary source of the sequence definition (OeisA278847.a) and of Sun's Conjecture 1
+      statement (OeisA278847.conjecture_1), as well as Jovovic's x_i = y_i = i² specialization
+      of the additive permanent formula (distinct from sources[0], which supplies the proof
+      of Conjecture 1 and its two-parameter extension). Because OEIS URLs resolve to an
+      editable live database without public immutable per-revision URLs (and its CC BY-SA 4.0
+      entry payload is not redistributed inside this Apache-2.0 repository), this entry is
+      recorded with its retrieved revision timestamp and SHA-256 digest as the attributed
+      source of the problem statement, and no priority claim is made from OEIS metadata.
 
 related_formalizations:
   - id: "https://github.com/the-omega-institute/trureturing/blob/6c33e63a4d7fbd29c43f710a372cd82348708f12/D5/S3/Combinatorics/Permanental/SunA346934CompositeModulus.lean"
     relationship: "independent"
     note: >-
-      Companion Lean 4 module to Ma and Zhang (2026) formalizing full-order Fin (2 * n)
-      composite divisibility for OEIS A346934 via universal factorial divisibility. The
-      present repository neither depends on nor adapts code from trureturing;
-      Solution/AdditivePermanent.lean proves subset-image permutation counting independently
-      by direct restriction to Perm {x // x ∈ s} × Perm {x // x ∈ sᶜ}.
+      Pinned Lean 4 module accompanying Ma and Zhang (2026) whose declaration `result` proves
+      odd-composite divisibility (2n + 1) ∣ per [i - j]_{1 ≤ i,j ≤ 2n} for full-order OEIS
+      A346934 Conjecture 1 via `factorial_split` (whereas the universal order-(q - 1)
+      classification, its converse, and the even-modulus extension for q ≠ 4 are proved in
+      the Ma-Zhang manuscript rather than in this Lean file). The present repository neither
+      depends on nor adapts code from trureturing; Solution/AdditivePermanent.lean proves
+      subset-image permutation counting independently by direct restriction to
+      Perm {x // x ∈ s} × Perm {x // x ∈ sᶜ}.
 
 status:
   scope: >-
@@ -141,10 +158,18 @@ status:
     (2) OeisA278847.dvd_iff_not_prime, proving (2n + 1 : ℤ) ∣ a n ↔ ¬ Nat.Prime (2n + 1)
     for all n : ℕ; and (3) OeisA278847.evenPowMatrix_permanent_dvd_of_composite, proving
     (2n + 1 : ℤ) ∣ (evenPowMatrix r d n).permanent for all r ≥ 1, d : ℤ, and composite
-    2n + 1. Solution.lean additionally proves prime_residue, instantiating internal helper
-    modules in Solution/ for Lemma 3.1, Lemma 3.2, the polynomial-parameterized composite
-    and prime engines, the n = 4 counterexamples, and semiprime_3p_middle_factorial_coprime.
-    OEIS A278847 Conjecture 2 is not formalized or claimed here.
+    2n + 1. The selected proofs import OeisA278847.evenPowMatrix from
+    Solution/AdditivePermanent.lean, OeisA278847.a from Solution/Sharpness.lean,
+    Solution/HalfBlockPoly.lean, and Solution/CompositeDivisibility.lean (where the prime
+    direction of dvd_iff_not_prime uses prime_not_dvd_sum_from_poly and the shared
+    prime_residue_from_poly engine). Separately proved unselected companions are
+    OeisA278847.prime_residue in Solution.lean (d = 1, modulo p = 2n + 1) and
+    a_initial_terms (proving a 0..a 5, including a 4 = 620964),
+    linear_sum_permanent_not_dvd_nine, zero_pow_permanent_not_dvd_nine,
+    sq_modulus_not_dvd_four (proving ¬ ((81 : ℤ) ∣ a 4), while the specific residue
+    620964 ≡ 18 (mod 81) follows from a 4 = 620964 and is checked in Python), and
+    semiprime_3p_middle_factorial_coprime in Solution/Sharpness.lean. OEIS A278847
+    Conjecture 2 is not formalized or claimed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -185,25 +210,32 @@ automation:
       framework: "Google Antigravity (T3 Code)"
       tool_setup: >-
         Google Antigravity (gemini-4-carbon, Google DeepMind) running in T3 Code on Windows
-        under the direction of Lucas Daniel Flowers conducted prior-art screening,
+        under the direction of Lucas Daniel Flowers conducted candidate screening,
         computational probing, proof construction, Lean 4 (v4.36.0) formalization,
-        manuscript preparation, and isolated read-only pre-submission editorial checks
-        (same model family). OpenAI Codex CLI (gpt-6.2-sol) performed independent
-        read-only prior-art and proof-bottleneck checks prior to full package assembly.
+        manuscript preparation, and isolated read-only same-family package checks.
+    - method: "agent"
+      models:
+        - "gpt-6.2-sol"
+      framework: "OpenAI Codex CLI"
+      tool_setup: >-
+        OpenAI Codex CLI (gpt-6.2-sol, OpenAI) performed cross-family read-only prior-art
+        and proof-bottleneck checks during problem selection and design, followed by
+        read-only pre-submission AI editorial review of the assembled repository package.
   notes: >-
     AI assistance was material across candidate screening, proof construction, Lean 4
-    formalization, and manuscript drafting. Lucas Daniel Flowers directed the research,
-    set the verification gates, and takes responsibility as the sole human author and
-    maintainer; no AI system is listed in project.authors or project.responsible_maintainers.
+    formalization, manuscript drafting, and pre-submission AI review. Lucas Daniel Flowers
+    directed the research, set the verification gates, and takes responsibility as the sole
+    human author and maintainer; no AI system is listed in project.authors or
+    project.responsible_maintainers.
 
 fidelity:
   divergences: >-
     (1) Zero-based Fin n indexing and permanent orientation: OEIS A278847 indexes rows and
     columns by 1 ≤ i, j ≤ n and paper/oeis-a278847.pdf writes row-permuted ∑_σ ∏_i M_{i,σ(i)},
-    whereas Challenge.lean indexes matrices by Fin n via (i.1 + 1)^(2*r) + d * (j.1 + 1)^(2*r)
-    and uses Mathlib's column-permuted Matrix.permanent M = ∑_σ ∏_i M (σ i) i (equivalent via
-    σ ↦ σ⁻¹, with empty permanent a 0 = 1 matching OEIS offset 0 and ring convention 0^0 = 1
-    at d = 0).
+    whereas Challenge.lean indexes matrices by zero-based Fin n with a +1 shift via
+    (i.1 + 1)^(2*r) + d * (j.1 + 1)^(2*r) and uses Mathlib's column-permuted
+    Matrix.permanent M = ∑_σ ∏_i M (σ i) i (equivalent via σ ↦ σ⁻¹, with empty permanent
+    a 0 = 1 matching OEIS offset 0 and ring convention 0^0 = 1 at d = 0).
     (2) Composite hypothesis encoding: "2n + 1 is composite" (with n ≥ 1 in Theorem 1.1 and
     Corollary 1.2) is formalized on ℕ as (hgt : 1 < 2 * n + 1) and (hcomp : ¬ Nat.Prime (2 * n
     + 1)), omitting a redundant 1 ≤ n binder because 1 < 2 * n + 1 ↔ 1 ≤ n on ℕ.
@@ -212,30 +244,44 @@ fidelity:
     requiring no 1 < 2n + 1 guard since 1 ∣ a 0 = 1) and the two-parameter even-power
     extension (evenPowMatrix_permanent_dvd_of_composite); OEIS A278847 Conjecture 2 is
     omitted as prior art.
+    (4) Known proof ingredients and prime-companion scope: Solution/AdditivePermanent.lean
+    formalizes Ma and Zhang's commutative-ring additive formula (Lemma 1; real [1 + u_i v_j]
+    and subset-counting antecedent in Marcus, Lemma 4; A278847 specialization by Jovovic),
+    and Solution/HalfBlockPoly.lean + Solution/CompositeDivisibility.lean adapt the r = 1
+    prime square-coefficient vanishing (Sun, Lemma 2.2, eq. (2.5)) and endpoint/Wilson
+    congruence (Sun, Corollary 1.1, eq. (1.12); Ma and Zhang, Corollary 8). Unselected
+    OeisA278847.prime_residue formalizes only d = 1 modulo p = 2n + 1, whereas Sun proves
+    the general p ∤ d Legendre-symbol congruence modulo p (eq. (1.12)) and the modulo-p²
+    congruence for primes p > 3 (Theorem 1.2(ii), eq. (1.9)). The claimed contribution of
+    this package is scoped to the composite half-order proof (conjecture_1), its (r, d)
+    even-power extension (evenPowMatrix_permanent_dvd_of_composite), the resulting all-n
+    biconditional (dvd_iff_not_prime), and the half-order boundary/obstruction companions.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "Codex CLI (gpt-6.2-sol)"
+    - "OpenAI Codex CLI (gpt-6.2-sol)"
     - "Google Antigravity (gemini-4-carbon, isolated read-only subagent)"
   notes: >-
     Built on Lean v4.36.0 and Mathlib v4.36.0 with lake build Challenge Solution (zero
-    warnings on Solution) and checked with leanchecker. OpenAI Codex CLI (gpt-6.2-sol)
-    performed independent read-only prior-art and proof-bottleneck checks during problem
-    selection and design; after Codex CLI reached a usage limit before package-level
-    review, isolated zero-history read-only Google Antigravity (gemini-4-carbon) subagents
-    (same model family as the authoring agent) performed adversarial pre-submission
-    editorial reviews of Challenge.lean, Solution.lean, Solution/*.lean, comparator.json,
-    formalization.yaml, README.md, CITATION.cff, verify/verify_oeis_a278847.py, and
-    paper/oeis-a278847.tex / .md against Palomar's submission guidelines. No external human
-    peer review has taken place yet, and no priority claim is made.
+    warnings on Solution) and verified locally with leanchecker --fresh, leanprover/comparator,
+    and con-ron --verified. OpenAI Codex CLI (gpt-6.2-sol) performed cross-family read-only
+    prior-art and proof-bottleneck checks during problem selection and design, as well as
+    read-only pre-submission AI editorial review of the complete repository package
+    (Challenge.lean, Solution.lean, Solution/*.lean, comparator.json, formalization.yaml,
+    README.md, CITATION.cff, verify/verify_oeis_a278847.py, and paper/oeis-a278847.tex / .md)
+    alongside isolated zero-history Google Antigravity (gemini-4-carbon) read-only checks.
+    No human peer review has taken place yet; beyond the cited comparisons above, novelty
+    across unindexed, private, or concurrent work is undetermined, and no priority claim is
+    made.
 
 alignment:
   namespace: "OeisA278847"
   statements:
     - source: >-
-        Zhi-Wei Sun, OEIS A278847 COMMENTS, Conjecture 1 (19 August 2021): if 2n + 1 is
-        composite, then a(n) = per [i² + j²]_{1 ≤ i, j ≤ n} satisfies a(n) ≡ 0 (mod 2n + 1).
+        Zhi-Wei Sun, OEIS A278847 COMMENTS, Conjecture 1 (comment dated 19 August 2021):
+        if 2n + 1 is composite, then a(n) = per [i² + j²]_{1 ≤ i, j ≤ n} satisfies
+        a(n) ≡ 0 (mod 2n + 1).
       lean: "OeisA278847.conjecture_1"
       module: "Solution"
       status: "proved"

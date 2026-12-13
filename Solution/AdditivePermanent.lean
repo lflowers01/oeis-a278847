@@ -26,19 +26,22 @@ public import Mathlib.RingTheory.Polynomial.Basic
 /-!
 # Additive Matrix Permanent Expansion for OEIS A278847
 
-This module proves the commutative-ring Marcus-Jovovic permanent expansion for additive
-matrices `M_{i,j} = x_i + y_j`, specializes it via homogeneity to the generalized even-power
-matrix `evenPowMatrix r d n` (`(i + 1)^(2r) + d * (j + 1)^(2r)`), and evaluates the endpoint
+This module proves the commutative-ring permanent expansion for additive matrices
+`M_{i,j} = x_i + y_j`, specializes it via homogeneity to the generalized even-power matrix
+`evenPowMatrix r d n` (`(i.1 + 1)^(2r) + d * (j.1 + 1)^(2r)`), and evaluates the endpoint
 coefficients of the integer generating polynomial `evenPowGenPolyInt r n`.
 
 ## Mathematical attribution
 
-* Rank-2 / additive permanent subset expansion: A. W. Marcus, *A Determinantal Identity for
-  the Permanent of a Rank 2 Matrix*, arXiv:2108.02528v1 (2021), Lemma 4; specialization to
-  OEIS A278847 recorded by V. Jovovic (Oct 25, 2026) and over commutative rings by H. Ma and
-  W. Zhang, doi:10.5281/zenodo.24484829 (concept doi:10.5281/zenodo.24484828, v1 Nov 17, 2026;
-  v2 Nov 23, 2026), Lemma 1.
-* Subset-image permutation counting via direct restriction to `Perm s × Perm sᶜ`.
+* Rank-two permanent expansion for real matrices `[1 + u_i * v_j]` and subset-image
+  permutation-counting antecedent: A. W. Marcus, *A Determinantal Identity for the Permanent
+  of a Rank 2 Matrix*, arXiv:2108.02528v1 (2021), Lemma 4.
+* Commutative-ring additive permanent formula `per [x_i + y_j] = ∑_{k=0}^n k!(n - k)! e_k(x)
+  e_{n-k}(y)`: H. Ma and W. Zhang, doi:10.5281/zenodo.24484829 (concept
+  doi:10.5281/zenodo.24484828, v1 Nov 17, 2026; v2 Nov 23, 2026), Lemma 1; specialization to
+  `x_i = y_i = i^2` in OEIS A278847 (`FORMULA`) recorded by V. Jovovic (Oct 25, 2026).
+* Subset-image permutation counting proved independently here via direct restriction to
+  `Perm {x // x ∈ s} × Perm {x // x ∈ sᶜ}`.
 -/
 
 @[expose] public section
@@ -208,8 +211,8 @@ private theorem card_perm_image_eq {n : ℕ} (s t : Finset (Fin n)) (hst : s.car
           rw [Fintype.card_prod, Fintype.card_perm, Fintype.card_perm,
             Fintype.card_coe, Fintype.card_coe, hsc_card]
 
-/-- Universe- and `CommRing`-polymorphic Marcus-Jovovic permanent expansion for additive
-matrices `M_{i,j} = x_i + y_j`. -/
+/-- Universe- and `CommRing`-polymorphic permanent expansion for additive matrices
+`M_{i,j} = x_i + y_j` (Ma-Zhang, Lemma 1; antecedent in Marcus, Lemma 4). -/
 theorem permanent_add_eq_sum_coeff {R : Type*} [CommRing R] (n : ℕ) (x y : Fin n → R) :
     (Matrix.of fun i j : Fin n => x i + y j).permanent =
       ∑ k ∈ Finset.range (n + 1),
@@ -318,12 +321,14 @@ theorem permanent_add_eq_sum_coeff {R : Type*} [CommRing R] (n : ℕ) (x y : Fin
     coeff_prod_one_add_C_mul_X (Finset.univ : Finset (Fin n)) y (n - k)]
 
 /-- The `n × n` generalized even-power additive matrix with `(i, j)`-entry
-`(i + 1)^(2r) + d * (j + 1)^(2r)` (1-indexed over `Fin n`). -/
+`(i.1 + 1)^(2r) + d * (j.1 + 1)^(2r)`, where zero-based `Fin n` is shifted by `1` to
+model `{1, ..., n}`. -/
 def evenPowMatrix (r : ℕ) (d : ℤ) (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j => ((i.1 + 1 : ℤ) ^ (2 * r)) + d * ((j.1 + 1 : ℤ) ^ (2 * r))
 
 /-- Integer generating polynomial `∏_{j=0}^{n-1} (1 + (j + 1)^(2r) X)` whose coefficients are
-the elementary symmetric sums of `{1^(2r), ..., n^(2r)}`. -/
+the elementary symmetric polynomials of the indexed list `(1^(2r), 2^(2r), ..., n^(2r))`
+(retaining all `n` entries with multiplicity, such as `(1, ..., 1)` when `r = 0`). -/
 noncomputable def evenPowGenPolyInt (r n : ℕ) : Polynomial ℤ :=
   ∏ j ∈ Finset.range n, (1 + Polynomial.C (((j + 1 : ℕ) : ℤ) ^ (2 * r)) * Polynomial.X)
 
@@ -354,7 +359,7 @@ private theorem prod_univ_evenPow_eq (r : ℕ) (d : ℤ) (n : ℕ) (m : ℕ) :
   have hsc : s.card = m := (Finset.mem_powersetCard.mp hs).2
   rw [Finset.prod_mul_distrib, Finset.prod_const, hsc]
 
-/-- Specialization of the Marcus-Jovovic expansion to `evenPowMatrix r d n`, factoring out
+/-- Specialization of `permanent_add_eq_sum_coeff` to `evenPowMatrix r d n`, factoring out
 `d ^ (n - k)` homogeneously for all `d : ℤ` (including `d = 0`). -/
 theorem evenPowMatrix_permanent_eq_sum (r : ℕ) (d : ℤ) (n : ℕ) :
     (evenPowMatrix r d n).permanent =

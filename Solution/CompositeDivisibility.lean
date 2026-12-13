@@ -31,14 +31,25 @@ engine for OEIS A278847 (`conjecture_1`, `dvd_iff_not_prime`, and
 `evenPowMatrix_permanent_dvd_of_composite`):
 
 1. `pow_div_dvd_factorial`: elementary prime-power factorial bound `p ^ (k / p) ∣ k!`.
-2. `prime_pow_dvd_summand_core`: for any prime `p ∣ 2n + 1` (`2n + 1` composite) with
-   exponent `a = (2n + 1).factorization p`, `p ^ a` divides every Marcus-Jovovic summand
-   `k! * (n - k)! * P.coeff k * P.coeff (n - k)`.
-3. `composite_modulus_dvd_sum`: Chinese Remainder / prime-factorization assembly lifting
-   prime-power divisibility to `(2n + 1) ∣ ∑_{k=0}^n d^(n - k) * k! * (n - k)! * P_k * P_{n-k}`.
-4. `prime_residue_from_poly` and `dvd_iff_not_prime_from_poly`: Sun's prime congruence
-   `S ≡ (-1)^(n - 1) * 2 * n! [ZMOD 2n + 1]` via Wilson's theorem and the exact all-`n`
-   primality biconditional `(2n + 1) ∣ a(n) ↔ ¬ Nat.Prime (2n + 1)`.
+2. `prime_pow_dvd_summand_core`: for composite `2n + 1`, any prime `p ∣ 2n + 1` with
+   `a = (2n + 1).factorization p` and `L = (p - 1) / gcd(2r, p - 1)`, and any
+   `P : Polynomial ℤ` satisfying the endpoint conditions `P.coeff 0 = 1` and
+   `P.coeff n = (n!)^(2r)`, the coefficient-support condition `(p : ℤ) ∣ P.coeff k`
+   whenever `L * p^(a - 1) ∤ k`, and (when `a = 1`, `(2n + 1) / p = 3`, and `L = 1`)
+   middle-range divisibility `(p : ℤ) ∣ P.coeff k` for `(p + 1)/2 ≤ k ≤ p - 1`, `p ^ a`
+   divides every core summand `k! * (n - k)! * P.coeff k * P.coeff (n - k)`.
+3. `composite_modulus_dvd_summand`, `composite_modulus_dvd_sum`, and
+   `composite_modulus_dvd_sum_pow_k`: coprime prime-power recombination lifting those
+   same hypotheses on `P` across all prime divisors `p ∣ 2n + 1` to divisibility by
+   `2n + 1` of each core summand and of
+   `∑_{k=0}^n d^(n - k) * (k! * (n - k)! * P.coeff k * P.coeff (n - k))`.
+4. `prime_residue_from_poly` and `dvd_iff_not_prime_from_poly`: when `p = 2n + 1` is
+   prime, `P.coeff 0 = 1`, `P.coeff n = (n!)^2`, and `p ∣ P.coeff k` for `1 ≤ k ≤ n - 1`,
+   the `d = 1` sum satisfies `S ≡ (-1)^(n - 1) * 2 * n! [ZMOD 2n + 1]` via intermediate
+   vanishing, endpoint evaluation, and Wilson's theorem (Sun, arXiv:2108.07723v7,
+   Lemma 2.2 eq. (2.5) and Corollary 1.1 eq. (1.12); Ma-Zhang,
+   doi:10.5281/zenodo.24484829, Corollary 8), yielding
+   `(2n + 1) ∣ a(n) ↔ ¬ Nat.Prime (2n + 1)`.
 -/
 
 @[expose] public section
@@ -204,8 +215,14 @@ private lemma dvd_summand_p5_a2 (P : Polynomial ℤ)
 /-! ### Section 3: Core Prime-Power Summand Divisibility -/
 
 /-- **Prime-Power Summand Divisibility (`prime_pow_dvd_summand_core`)**:
-For composite `m = 2n + 1 > 1` and any prime `p ∣ m` with `a = m.factorization p`, `((p ^ a) : ℤ)`
-divides `k! * (n - k)! * P.coeff k * P.coeff (n - k)` for every `k ∈ range (n + 1)`. -/
+Let `m = 2n + 1 > 1` be composite (`r ≥ 1`), `p ∣ m` be prime with `a = m.factorization p`
+and `L = (p - 1) / gcd(2r, p - 1)`, and `P : Polynomial ℤ` satisfy:
+* `h0`: `P.coeff 0 = 1` and `hn`: `P.coeff n = (n!)^(2r)`;
+* `hdiv`: `(p : ℤ) ∣ P.coeff k` whenever `L * p^(a - 1) ∤ k`; and
+* `hq3`: when `a = 1`, `m / p^a = 3`, and `L = 1`, `(p : ℤ) ∣ P.coeff k` for all
+  `(p + 1) / 2 ≤ k ≤ p - 1`.
+Then `((p ^ a : ℕ) : ℤ)` divides `k! * (n - k)! * P.coeff k * P.coeff (n - k)` for every
+`k ∈ range (n + 1)`. -/
 theorem prime_pow_dvd_summand_core
     (r n : ℕ) (hr : 1 ≤ r)
     (hgt : 1 < 2 * n + 1) (hcomp : ¬ Nat.Prime (2 * n + 1))
@@ -472,7 +489,12 @@ theorem dvd_of_primeFactors_pow_dvd {m : ℕ} {S : ℤ} (hm : m ≠ 0)
   rw [← Nat.cast_prod, ← Nat.prod_primeFactors_pow_factorization hm] at hprod_dvd
   exact hprod_dvd
 
-/-- Every individual Marcus-Jovovic summand is divisible by `2n + 1` when `2n + 1` is composite. -/
+/-- For `r ≥ 1`, composite `2n + 1 > 1`, and `P : Polynomial ℤ` satisfying `P.coeff 0 = 1`,
+`P.coeff n = (n!)^(2r)`, and for every prime `p ∣ 2n + 1` (with `a = (2n + 1).factorization p`
+and `L = (p - 1) / gcd(2r, p - 1)`) both `L * p^(a - 1) ∤ k → (p : ℤ) ∣ P.coeff k` (`hdiv`)
+and the `(a = 1, q = 3, L = 1)` middle-range divisibility `(p + 1)/2 ≤ k ≤ p - 1 →
+(p : ℤ) ∣ P.coeff k` (`hq3`), `(2n + 1 : ℤ)` divides each core summand
+`k! * (n - k)! * P.coeff k * P.coeff (n - k)` for `k ∈ range (n + 1)`. -/
 theorem composite_modulus_dvd_summand
     (r n : ℕ) (hr : 1 ≤ r)
     (hgt : 1 < 2 * n + 1) (hcomp : ¬ Nat.Prime (2 * n + 1))
@@ -500,9 +522,12 @@ theorem composite_modulus_dvd_summand
   exact prime_pow_dvd_summand_core r n hr hgt hcomp p hp hpm P h0 hn
     (hdiv p hp hpm) (hq3 p hp hpm) hk
 
-/-- **CRT / Factorization Assembly (`composite_modulus_dvd_sum`)**:
-For all `d : ℤ` and composite `2n + 1`, `(2n + 1 : ℤ)` divides the weighted permanent sum
-`∑ k ∈ range (n + 1), d ^ (n - k) * (k! * (n - k)! * P.coeff k * P.coeff (n - k))`. -/
+/-- **Coprime Prime-Power Assembly (`composite_modulus_dvd_sum`)**:
+Under the hypotheses of `composite_modulus_dvd_summand` on `r ≥ 1`, composite `2n + 1 > 1`,
+and `P : Polynomial ℤ` (`h0`, `hn`, `hdiv`, and `hq3` across all primes `p ∣ 2n + 1`),
+`(2n + 1 : ℤ)` divides the weighted sum
+`∑ k ∈ range (n + 1), d ^ (n - k) * (k! * (n - k)! * P.coeff k * P.coeff (n - k))`
+for every `d : ℤ`. -/
 theorem composite_modulus_dvd_sum
     (r n : ℕ) (hr : 1 ≤ r) (d : ℤ)
     (hgt : 1 < 2 * n + 1) (hcomp : ¬ Nat.Prime (2 * n + 1))
@@ -526,7 +551,9 @@ theorem composite_modulus_dvd_sum
   exact dvd_mul_of_dvd_right
     (composite_modulus_dvd_summand r n hr hgt hcomp P h0 hn hdiv hq3 hk) (d ^ (n - k))
 
-/-- Companion `d ^ k`-indexed form of `composite_modulus_dvd_sum`. -/
+/-- Companion `d ^ k`-weighted form of `composite_modulus_dvd_sum` under the same endpoint
+(`h0`, `hn`), coefficient-support (`hdiv`), and `(a = 1, q = 3, L = 1)` (`hq3`) hypotheses
+on `P : Polynomial ℤ`. -/
 theorem composite_modulus_dvd_sum_pow_k
     (r n : ℕ) (hr : 1 ≤ r) (d : ℤ)
     (hgt : 1 < 2 * n + 1) (hcomp : ¬ Nat.Prime (2 * n + 1))
@@ -552,9 +579,11 @@ theorem composite_modulus_dvd_sum_pow_k
 
 /-! ### Section 5: Prime Residue & Exact All-`n` Primality Biconditional -/
 
-/-- **Sun's Prime Congruence (`prime_residue_from_poly`)**:
+/-- **Prime-Modulus Congruence Engine (`prime_residue_from_poly`)**:
 When `p = 2n + 1` is prime, `P.coeff 0 = 1`, `P.coeff n = (n!)^2`, and `p ∣ P.coeff k` for
-`1 ≤ k ≤ n - 1`, the `d = 1` sum satisfies `S ≡ (-1)^(n - 1) * 2 * n! [ZMOD 2n + 1]`. -/
+`1 ≤ k ≤ n - 1`, the `d = 1` sum satisfies `S ≡ (-1)^(n - 1) * 2 * n! [ZMOD 2n + 1]` by
+intermediate vanishing, endpoint evaluation, and Wilson's theorem (Sun, arXiv:2108.07723v7,
+Corollary 1.1, eq. (1.12); Ma-Zhang, doi:10.5281/zenodo.24484829, Corollary 8). -/
 theorem prime_residue_from_poly
     (n : ℕ) (hp : Nat.Prime (2 * n + 1))
     (P : Polynomial ℤ)
@@ -680,9 +709,9 @@ lemma r_one_q3_vacuous {n p : ℕ} (hp : Nat.Prime p)
   rw [hg2] at hL1
   omega
 
-/-- **Exact All-`n` Primality Biconditional (`dvd_iff_not_prime_from_poly`)**:
-For any `n : ℕ`, if `1 ≤ n` implies `a_val n` equals the `r = 1, d = 1` Marcus-Jovovic sum
-of a polynomial `P` satisfying `P.coeff 0 = 1`, `P.coeff n = (n!)^2`, and prime-subgroup
+/-- **All-`n` Primality Biconditional (`dvd_iff_not_prime_from_poly`)**:
+For any `n : ℕ`, if `1 ≤ n` implies `a_val n` equals the `r = 1, d = 1` additive-expansion
+sum of a polynomial `P` satisfying `P.coeff 0 = 1`, `P.coeff n = (n!)^2`, and prime-subgroup
 coefficient divisibility, then `(2n + 1 : ℤ) ∣ a_val n ↔ ¬ Nat.Prime (2n + 1)`. -/
 theorem dvd_iff_not_prime_from_poly
     (a_val : ℕ → ℤ) (P : Polynomial ℤ) (n : ℕ)

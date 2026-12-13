@@ -24,11 +24,15 @@ public import Mathlib.RingTheory.ZMod.UnitsCyclic
 public import Solution.AdditivePermanent
 
 /-!
-# Half-Block Generating Polynomial Factorization Modulo Prime Powers (`OeisA278847`)
+# Half-Block Polynomial Factorization Modulo p When p^a Divides 2n + 1 (`OeisA278847`)
 
 This module proves Lemma 2 (`evenPowGenPolyMod_eq`) and its three integer-coefficient
 divisibility corollaries for the half-order even-power generating polynomial
-`∏_{j=1}^n (1 + j^(2r) X)` when `2n + 1 = q * p^a` for an odd prime `p` and odd `q`.
+`∏_{j=1}^n (1 + j^(2r) X)`, factoring it modulo an odd prime `p` in `(ZMod p)[X]` when
+`p^a` divides `2n + 1 = q * p^a` (with `q` odd). For the prime case `2n + 1 = p` and `r = 1`
+(`evenPowGenPolyMod_prime_r1`, `coeff_evenPowGenPolyInt_prime_r1_dvd`), the square-coefficient
+congruences modulo `p` are due to Zhi-Wei Sun, arXiv:2108.07723v7, Lemma 2.2, eq. (2.5) (see
+also Ma and Zhang, doi:10.5281/zenodo.24484829, Corollary 8).
 -/
 
 @[expose] public section
@@ -522,7 +526,9 @@ theorem coeff_evenPowGenPolyInt_dvd_of_q3_L1 (p r n k : ℕ) [Fact p.Prime]
   rw [hQ_zero, hXpQ_zero, add_zero]
 
 /-- **Corollary 3 (`evenPowGenPolyMod_prime_r1`):** When `2n + 1 = p` is an odd prime,
-`evenPowGenPolyMod p 1 n = 1 - (-X)^n` in `(ZMod p)[X]`. -/
+`evenPowGenPolyMod p 1 n = 1 - (-X)^n` in `(ZMod p)[X]` (equivalent to the prime
+square-coefficient congruences of Sun, arXiv:2108.07723v7, Lemma 2.2, eq. (2.5), and
+Ma-Zhang, doi:10.5281/zenodo.24484829, Corollary 8). -/
 theorem evenPowGenPolyMod_prime_r1 (p n : ℕ) [Fact p.Prime] (hp_eq : 2 * n + 1 = p) :
     evenPowGenPolyMod p 1 n = 1 - (-Polynomial.X : Polynomial (ZMod p)) ^ n := by
   have hp_odd : p ≠ 2 := by omega
@@ -540,7 +546,7 @@ theorem evenPowGenPolyMod_prime_r1 (p n : ℕ) [Fact p.Prime] (hp_eq : 2 * n + 1
   simp
 
 /-- Intermediate coefficients `1 ≤ k ≤ n - 1` of `evenPowGenPolyInt 1 n` vanish modulo
-any odd prime `p = 2n + 1`. -/
+any odd prime `p = 2n + 1` (Sun, arXiv:2108.07723v7, Lemma 2.2, eq. (2.5)). -/
 theorem coeff_evenPowGenPolyInt_prime_r1_dvd (p n k : ℕ) [Fact p.Prime]
     (hk_lo : 1 ≤ k) (hk_hi : k ≤ n - 1) (hp_eq : 2 * n + 1 = p) :
     (p : ℤ) ∣ (evenPowGenPolyInt 1 n).coeff k := by
