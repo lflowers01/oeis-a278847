@@ -4,7 +4,9 @@
 Recomputes:
 1. Finite permanent-evaluation agreement between permutation enumeration and the additive
    symmetric-polynomial expansion across all 192 triples (n, r, d) with n = 0..7, r = 0..3,
-   and d in {-2, -1, 0, 1, 2, 3}, plus OEIS A278847 terms a(0)..a(10).
+   and d in {-2, -1, 0, 1, 2, 3}, plus comparison against a hard-coded fixture of OEIS
+   A278847 terms a(0)..a(10) copied from revision 47 (2026-10-26T06:48:15-04:00; offline
+   fixture check, distinct from fetching or authenticating the live OEIS entry).
 2. All 101 biconditional instances (2n + 1) | a(n) <-> not Prime(2n + 1) and all 45 prime
    congruence instances a(n) == (-1)^(n - 1) * 2 * n! (mod 2n + 1) across n = 0..100.
 3. Composite divisibility (2n + 1) | per[i^(2r) + d * j^(2r)]_{1<=i,j<=n} across 1,404
@@ -22,6 +24,8 @@ import json
 import math
 from pathlib import Path
 
+# Hard-coded fixture of a(0)..a(10) copied from OEIS A278847 revision 47 (2026-10-26T06:48:15-04:00).
+OEIS_A27847_REV47_NOTE = "offline_fixture_from_oeis_a278847_rev47"
 OEIS_A278847_0_10 = [
     1,
     2,
@@ -157,7 +161,7 @@ def run_checks() -> dict:
     return {
         "pass": True,
         "finite_permanent_agreement_checks": agreement_checks,
-        "oeis_a278847_0_10_match": True,
+        "oeis_a278847_rev47_fixture_0_10_match": True,
         "table_1_residues_0_6": table_1_residues,
         "biconditional_checks_0_100": biconditional_checks,
         "prime_congruence_checks_0_100": prime_congruence_checks,

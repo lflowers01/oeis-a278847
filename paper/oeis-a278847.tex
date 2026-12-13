@@ -16,6 +16,7 @@
   pdfkeywords={matrix permanent, modular congruences, elementary symmetric polynomials, OEIS A278847, Lean 4, formal verification}
 }
 \emergencystretch=2em
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,7 +41,7 @@
 \begin{document}
 
 \begin{abstract}
-For every nonnegative integer $n$, let $a(n) = \per[i^2 + j^2]_{1 \le i, j \le n}$ denote the integer sequence OEIS A278847. In an August 19, 2021 comment on OEIS A278847, Zhi-Wei Sun reported that $a(n) \equiv (-1)^{n-1} 2 n! \pmod{2n + 1}$ whenever $2n + 1$ is prime (proved in \texttt{arXiv:2108.07723}) and conjectured that $a(n) \equiv 0 \pmod{2n + 1}$ whenever $2n + 1$ is composite. Unlike full-order $(q - 1) \times (q - 1)$ integer additive matrices, whose permanents are divisible by every composite $q \neq 4$ through uniform termwise factorial divisibility $q \mid k!(q - 1 - k)!$ (Ma and Zhang, 2026), half-order matrices of size $n = (q - 1)/2$ lack uniform termwise factorial divisibility when $2n + 1 = 3p$ for primes $p \ge 5$ and fail composite divisibility at $n = 4$ for odd exponent $1$ with weight $d = 1$ ($\per[i + j]_{1 \le i,j \le 4} = 12052 \equiv 1 \pmod{9}$). We prove Sun's composite-modulus conjecture for all $n$ and extend it to the two-parameter family $\per[i^{2r} + d j^{2r}]_{1 \le i, j \le n}$ for all integers $r \ge 1$ and $d \in \mathbb{Z}$, combining the composite theorem with the known prime case and $a(0) = 1$ to establish the primality characterization $(2n + 1) \mid a(n) \Longleftrightarrow 2n + 1$ is not prime for all $n \ge 0$. The proof combines the additive symmetric-polynomial expansion with half-interval reflection and Frobenius factorization in $\mathbb{F}_p[X]$. All main theorems and boundary companions are formalized in Lean~4 (\texttt{v4.36.0}) with Mathlib.
+For every nonnegative integer $n$, let $a(n) = \per[i^2 + j^2]_{1 \le i, j \le n}$ denote the integer sequence OEIS A278847. In an August 19, 2021 comment on OEIS A278847, Zhi-Wei Sun reported that $a(n) \equiv (-1)^{n-1} 2 n! \pmod{2n + 1}$ whenever $2n + 1$ is prime (proved at half-order in \texttt{arXiv:2108.07723v7}) and conjectured that $a(n) \equiv 0 \pmod{2n + 1}$ whenever $2n + 1$ is composite. Unlike full-order $(q - 1) \times (q - 1)$ integer additive matrices, whose permanents are divisible by every composite $q \neq 4$ through uniform termwise factorial divisibility $q \mid k!(q - 1 - k)!$ (Ma and Zhang, 2026), half-order matrices of size $n = (q - 1)/2$ lack uniform termwise factorial divisibility when $2n + 1 = 3p$ for primes $p \ge 5$ and fail composite divisibility at $n = 4$ for odd exponent $1$ with weight $d = 1$ ($\per[i + j]_{1 \le i,j \le 4} = 12052 \equiv 1 \pmod{9}$). We prove Sun's composite-modulus conjecture for all $n$ and extend it to the two-parameter family $\per[i^{2r} + d j^{2r}]_{1 \le i, j \le n}$ for all integers $r \ge 1$ and $d \in \mathbb{Z}$, combining the composite theorem with the known prime case and $a(0) = 1$ to establish the primality characterization $(2n + 1) \mid a(n) \Longleftrightarrow 2n + 1$ is not prime for all $n \ge 0$. The proof combines the additive symmetric-polynomial expansion with half-interval reflection and Frobenius factorization in $\mathbb{F}_p[X]$. All main theorems and boundary companions are formalized in Lean~4 (\texttt{v4.36.0}) with Mathlib.
 \end{abstract}
 
 \maketitle
@@ -61,9 +62,9 @@ In a comment dated August 19, 2021 on OEIS A278847~\cite{OEISA278847}, Zhi-Wei S
 \begin{equation}\label{eq:sun-prime}
   a(n) \equiv (-1)^{n-1} 2 n! \pmod{2n + 1},
 \end{equation}
-a result proved in his preprint~\cite[Theorem~1.2(ii), eq.~(1.9), and Corollary~1.1, eq.~(1.12)]{Sun21}, and posed the complementary composite-modulus question as Conjecture~1 in OEIS A278847: \emph{if $2n + 1$ is composite, then $a(n) \equiv 0 \pmod{2n + 1}$.}
+a result proved at half-order $(p - 1)/2$ in his preprint~\cite[Theorem~1.2(ii), eq.~(1.9), and Corollary~1.1, eq.~(1.12)]{Sun21}, and posed the complementary composite-modulus question as Conjecture~1 in OEIS A278847: \emph{if $2n + 1$ is composite, then $a(n) \equiv 0 \pmod{2n + 1}$.}
 
-In November 2026, Haobo Ma and Wenlin Zhang~\cite{MaZhang26} studied Sun's related difference-permanent sequence A346934 ($\per[i - j]_{1 \le i,j \le 2n}$) using the commutative-ring additive permanent expansion~\cite[Lemma~1]{MaZhang26} (whose rank-two real $[1 + u_i v_j]$ form and subset-counting antecedent are due to Marcus~\cite[Lemma~4]{Marcus21}, with the $x_i = y_i = i^2$ specialization recorded in OEIS A278847 by Jovovic~\cite{OEISA278847}):
+In November 2026, Haobo Ma and Wenlin Zhang~\cite{MaZhang26} studied Sun's related difference-permanent sequence A346934 ($\per[i - j]_{1 \le i,j \le 2n}$) using the commutative-ring additive permanent expansion~\cite[Lemma~1]{MaZhang26} (whose antecedents include Marcus's rank-two identity for real $[1 + u_i v_j]$~\cite[Lemma~4]{Marcus21}, Sun's subset-image expansion with factorial weights for $\per[j^2 + d k^2]_{1 \le j,k \le (p-1)/2}$~\cite[proof of Theorem~1.2(ii), eq.~(1.9), p.~11]{Sun21}, and Jovovic's $x_i = y_i = i^2$ formula in OEIS A278847~\cite{OEISA278847}):
 \begin{equation}\label{eq:additive-intro}
   \per[x_i + y_j]_{1 \le i, j \le n} = \sum_{k=0}^n k!(n - k)!\, e_k(x_1,\dots,x_n)\, e_{n-k}(y_1,\dots,y_n).
 \end{equation}
@@ -119,9 +120,9 @@ $6$ & $13$ & prime            & $174252885732$  & $3 \equiv (-1)^5 \cdot 2 \cdot
 
 \section{Main theorems and proofs}\label{sec:main}
 
-We begin with the commutative-ring additive permanent expansion~\cite[Lemma~1]{MaZhang26} (building on Marcus's real $[1 + u_i v_j]$ identity~\cite[Lemma~4]{Marcus21}, with the $x_i = y_i = i^2$ specialization recorded by Jovovic~\cite{OEISA278847}), stated in polynomial-coefficient form.
+We begin with the commutative-ring additive permanent expansion~\cite[Lemma~1]{MaZhang26} (building on Marcus's real $[1 + u_i v_j]$ identity~\cite[Lemma~4]{Marcus21}, Sun's weighted half-order square-sum subset-image expansion~\cite[proof of Theorem~1.2(ii), eq.~(1.9), p.~11]{Sun21}, and Jovovic's $x_i = y_i = i^2$ formula~\cite{OEISA278847}), stated in polynomial-coefficient form.
 
-\begin{lemma}[Additive permanent expansion; Marcus~\cite{Marcus21}, Ma--Zhang~\cite{MaZhang26}]\label{lem:additive}
+\begin{lemma}[Additive permanent expansion; Marcus~\cite{Marcus21}, Sun~\cite{Sun21}, Ma--Zhang~\cite{MaZhang26}]\label{lem:additive}
 Let $R$ be a commutative ring, let $n \in \mathbb{N}$, and let $x = (x_1, \dots, x_n)$ and $y = (y_1, \dots, y_n)$ be indexed lists in $R^n$. Define
 \[
   P_x(X) := \prod_{i=1}^n (1 + x_i X) = \sum_{k=0}^n e_k(x) X^k, \qquad
@@ -230,7 +231,7 @@ Thus $p^a \mid C_k$ in all cases, completing the proof.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:main}]
-When $n \ge 1$ and $2n + 1$ is composite, Theorem~\ref{thm:general} at $r = 1, d = 1$ gives $(2n + 1) \mid a(n)$. At $n = 0$, $2n + 1 = 1$ is not prime and $1 \mid a(0) = 1$. Conversely, if $p = 2n + 1$ is prime, then $n \ge 1$, and Lemma~\ref{lem:halfblock} at $r = 1, a = 1, q = 1, g = 2, L = n$ recovers Sun's prime square-coefficient identity~\cite[Lemma~2.2, eq.~(2.5)]{Sun21}: $E_{1,n}(X) = 1 - (-X)^n$ in $\mathbb{F}_p[X]$. Following the prime-case argument of Sun~\cite[Corollary~1.1, eq.~(1.12)]{Sun21} and Ma and Zhang~\cite[Corollary~8]{MaZhang26}, we have $p \mid e_k^{(1,n)}$ for $1 \le k \le n - 1$, while $e_0^{(1,n)} = 1$ and $e_n^{(1,n)} = (n!)^2$. Only $k = 0$ and $k = n$ survive modulo $p$ in~\eqref{eq:evenpow-sum}, yielding $a(n) \equiv 2 n! (n!)^2 \pmod p$. By Wilson's theorem, $(-1)^n (n!)^2 \equiv (2n)! \equiv -1 \pmod p$, so $(n!)^2 \equiv (-1)^{n-1} \pmod p$ and $a(n) \equiv (-1)^{n-1} 2 n! \pmod p$. Since $p = 2n + 1 \ge 3$ is an odd prime and $n < p$, $\gcd(2 n!, p) = 1$, whence $p \nmid a(n)$.
+When $n \ge 1$ and $2n + 1$ is composite, Theorem~\ref{thm:general} at $r = 1, d = 1$ gives $(2n + 1) \mid a(n)$. At $n = 0$, $2n + 1 = 1$ is not prime and $1 \mid a(0) = 1$. Conversely, if $p = 2n + 1$ is prime, then $n \ge 1$, and Lemma~\ref{lem:halfblock} at $r = 1, a = 1, q = 1, g = 2, L = n$ recovers Sun's prime square-coefficient identity~\cite[Lemma~2.2, eq.~(2.5)]{Sun21}: $E_{1,n}(X) = 1 - (-X)^n$ in $\mathbb{F}_p[X]$. Following the prime-case argument of Sun~\cite[proof of Theorem~1.2(ii) and Corollary~1.1, eq.~(1.12)]{Sun21} and Ma and Zhang~\cite[Corollary~8]{MaZhang26}, we have $p \mid e_k^{(1,n)}$ for $1 \le k \le n - 1$, while $e_0^{(1,n)} = 1$ and $e_n^{(1,n)} = (n!)^2$. Only $k = 0$ and $k = n$ survive modulo $p$ in~\eqref{eq:evenpow-sum}, yielding $a(n) \equiv 2 n! (n!)^2 \pmod p$. By Wilson's theorem, $(-1)^n (n!)^2 \equiv (2n)! \equiv -1 \pmod p$, so $(n!)^2 \equiv (-1)^{n-1} \pmod p$ and $a(n) \equiv (-1)^{n-1} 2 n! \pmod p$. Since $p = 2n + 1 \ge 3$ is an odd prime and $n < p$, $\gcd(2 n!, p) = 1$, whence $p \nmid a(n)$.
 \end{proof}
 
 \section{Boundary counterexamples and factorial obstruction}\label{sec:boundary}
@@ -239,7 +240,7 @@ At the smallest odd composite $2n + 1 = 9$ ($n = 4$), relaxing either exponent p
 
 \begin{table}[htbp]
 \centering
-\caption{Boundary counterexamples and failed squared-modulus strengthening at $n = 4$ ($2n + 1 = 9$).}\label{tab:boundary}
+\caption{Boundary variations at $n = 4$ ($2n + 1 = 9$).}\label{tab:boundary}
 {\footnotesize\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llrrl@{}}
 \toprule
@@ -247,9 +248,10 @@ Variation & Matrix ($n = 4$) & Permanent & Residue & Lean declaration \\
 \midrule
 Odd ($k = 1, d = 1$) & $[i + j]_{1..4}$ & $12052$ & $1 \pmod{9}$ & \texttt{linear\_sum\_permanent\_not\_dvd\_nine} \\
 Zero ($r = 0, d = 1$) & $[1 + 1]_{1..4}$ & $384$ & $6 \pmod{9}$ & \texttt{zero\_pow\_permanent\_not\_dvd\_nine} \\
-Modulus $(2n+1)^2$ & $[i^2 + j^2]_{1..4}$ & $620964$ & $18 \pmod{81}$ & \texttt{sq\_modulus\_not\_dvd\_four} \\
+Modulus $(2n+1)^2$ & $[i^2 + j^2]_{1..4}$ & $620964$ & $18 \pmod{81}$ & \texttt{sq\_modulus\_not\_dvd\_four}$^\ast$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}\\[3pt]
+$^\ast$\texttt{sq\_modulus\_not\_dvd\_four} proves $\neg(81 \mid a(4))$; \texttt{a\_initial\_terms} proves $a(4) = 620964$, and Python checks $18 \pmod{81}$.
 }
 \end{table}
 
@@ -280,8 +282,8 @@ The formalization uses Lean~4 toolchain \texttt{leanprover/\allowbreak lean4:\al
   \begin{itemize}
     \item \texttt{Solution/\allowbreak AdditivePermanent.lean}: defines \texttt{evenPowMatrix}, proves Lemma~\ref{lem:additive} polymorphically over arbitrary commutative rings, and evaluates $e_0^{(r,n)} = 1$ and $e_n^{(r,n)} = (n!)^{2r}$.
     \item \texttt{Solution/\allowbreak HalfBlockPoly.lean}: proves Lemma~\ref{lem:halfblock} modulo $p$ in $\mathbb{F}_p[X]$ (\texttt{Polynomial (ZMod p)}) using \texttt{IsCyclic.\allowbreak exists\_\allowbreak generator} on $(\mathrm{ZMod}\,p)^\times$ and \texttt{sub\_\allowbreak pow\_\allowbreak char\_\allowbreak pow}.
-    \item \texttt{Solution/\allowbreak Composite\allowbreak Divisibility.\allowbreak lean}: proves the polynomial engines for composite summation (\texttt{composite\_\allowbreak modulus\_\allowbreak dvd\_\allowbreak sum}), prime residues (\texttt{prime\_\allowbreak residue\_\allowbreak from\_\allowbreak poly} and \texttt{prime\_\allowbreak not\_\allowbreak dvd\_\allowbreak sum\_\allowbreak from\_\allowbreak poly}), and the all-$n$ criterion (\texttt{dvd\_\allowbreak iff\_\allowbreak not\_\allowbreak prime\_\allowbreak from\_\allowbreak poly}). In \texttt{Solution.\allowbreak lean}, the prime direction of \texttt{dvd\_\allowbreak iff\_\allowbreak not\_\allowbreak prime} invokes \texttt{prime\_\allowbreak not\_\allowbreak dvd\_\allowbreak sum\_\allowbreak from\_\allowbreak poly} via the shared \texttt{prime\_\allowbreak residue\_\allowbreak from\_\allowbreak poly} engine, whereas top-level \texttt{prime\_\allowbreak residue} is a separately proved unselected $d = 1$ modulo-$p$ companion.
-    \item \texttt{Solution/\allowbreak Sharpness.\allowbreak lean}: supplies \texttt{OeisA278847.\allowbreak a} (imported by \texttt{Solution.\allowbreak lean}) and separately proves unselected companions by \texttt{decide +kernel} and arithmetic: \texttt{a\_\allowbreak initial\_\allowbreak terms} (proving $a(0), \dots, a(5)$, including $a(4) = 620964$), \texttt{linear\_\allowbreak sum\_\allowbreak permanent\_\allowbreak not\_\allowbreak dvd\_\allowbreak nine}, \texttt{zero\_\allowbreak pow\_\allowbreak permanent\_\allowbreak not\_\allowbreak dvd\_\allowbreak nine}, \texttt{sq\_\allowbreak modulus\_\allowbreak not\_\allowbreak dvd\_\allowbreak four} (proving $\neg(81 \mid a(4))$, whereas the residue $620964 \equiv 18 \pmod{81}$ follows from $a(4) = 620964$ and is checked in Python), and Proposition~\ref{prop:semiprime} (\texttt{semiprime\_\allowbreak 3p\_\allowbreak middle\_\allowbreak factorial\_\allowbreak coprime}).
+    \item \texttt{Solution/\allowbreak Composite\allowbreak Divisibility.\allowbreak lean}: proves \texttt{composite\_\allowbreak modulus\_\allowbreak dvd\_\allowbreak sum}, \texttt{r\_\allowbreak one\_\allowbreak q3\_\allowbreak vacuous}, \texttt{prime\_\allowbreak residue\_\allowbreak from\_\allowbreak poly}, \texttt{prime\_\allowbreak not\_\allowbreak dvd\_\allowbreak sum\_\allowbreak from\_\allowbreak poly}, and \texttt{dvd\_\allowbreak iff\_\allowbreak not\_\allowbreak prime\_\allowbreak from\_\allowbreak poly}. In \texttt{Solution.\allowbreak lean}, \texttt{dvd\_\allowbreak iff\_\allowbreak not\_\allowbreak prime} invokes \texttt{dvd\_\allowbreak iff\_\allowbreak not\_\allowbreak prime\_\allowbreak from\_\allowbreak poly}: at $n = 0$ it uses divisibility by $1$ and \texttt{Nat.\allowbreak not\_\allowbreak prime\_\allowbreak one} without evaluating $a(0)$, in the composite branch it calls \texttt{composite\_\allowbreak modulus\_\allowbreak dvd\_\allowbreak sum} directly at $r = 1, d = 1$ with \texttt{r\_\allowbreak one\_\allowbreak q3\_\allowbreak vacuous}, and in the prime branch it calls \texttt{prime\_\allowbreak not\_\allowbreak dvd\_\allowbreak sum\_\allowbreak from\_\allowbreak poly}, which in turn calls \texttt{prime\_\allowbreak residue\_\allowbreak from\_\allowbreak poly}. Top-level \texttt{prime\_\allowbreak residue} is proved separately as an unselected $d = 1$ modulo-$p$ companion.
+    \item \texttt{Solution/\allowbreak Sharpness.\allowbreak lean}: supplies \texttt{OeisA278847.\allowbreak a} (imported by \texttt{Solution.\allowbreak lean}) and separately proves unselected companions by \texttt{decide +kernel} and arithmetic: \texttt{a\_\allowbreak initial\_\allowbreak terms} (proving $a(0), \dots, a(5)$, including $a(4) = 620964$), \texttt{linear\_\allowbreak sum\_\allowbreak permanent\_\allowbreak not\_\allowbreak dvd\_\allowbreak nine}, \texttt{zero\_\allowbreak pow\_\allowbreak permanent\_\allowbreak not\_\allowbreak dvd\_\allowbreak nine}, \texttt{sq\_\allowbreak modulus\_\allowbreak not\_\allowbreak dvd\_\allowbreak four} (proving $\neg(81 \mid a(4))$), and Proposition~\ref{prop:semiprime} (\texttt{semiprime\_\allowbreak 3p\_\allowbreak middle\_\allowbreak factorial\_\allowbreak coprime}).
   \end{itemize}
 \end{enumerate}
 Kernel replay is verified via \texttt{lake env leanchecker -v Challenge}, \texttt{lake env leanchecker --fresh Solution}, \texttt{leanprover/comparator}, and \texttt{con-ron --verified}.
@@ -291,7 +293,7 @@ Kernel replay is verified via \texttt{lake env leanchecker -v Challenge}, \textt
 To audit statement fidelity and provide an independent non-Lean check, the standalone script \texttt{verify/verify\_oeis\_a278847.py} uses exact Python arbitrary-precision arithmetic (with explicit runtime checks active even under \texttt{python -O}) to verify:
 \begin{itemize}[leftmargin=2em]
   \item finite permanent-evaluation agreement between brute-force $S_n$ enumeration and~\eqref{eq:evenpow-sum} across all $192$ triples $(n, r, d)$ with $0 \le n \le 7$, $0 \le r \le 3$, and $d \in \{-2,-1,0,1,2,3\}$;
-  \item exact agreement with OEIS A278847 for $0 \le n \le 10$, the Table~\ref{tab:initial} residues for $0 \le n \le 6$, and the squared-modulus residues $a(n) \bmod (2n+1)^2$ for $n \in \{4, 7, 10, 12, 13\}$;
+  \item agreement of $a(0), \dots, a(10)$ with a hard-coded fixture copied from OEIS A278847 revision~47 (\texttt{2026-10-26T06:48:15-04:00}; offline fixture comparison, distinct from fetching or authenticating the live OEIS entry), the Table~\ref{tab:initial} residues for $0 \le n \le 6$, and the squared-modulus residues $a(n) \bmod (2n+1)^2$ for $n \in \{4, 7, 10, 12, 13\}$;
   \item all $101$ biconditional instances of Corollary~\ref{cor:main} and all $45$ prime-congruence instances of~\eqref{eq:sun-prime} across $0 \le n \le 100$, Theorem~\ref{thm:general} across $1,404$ composite triples $(r, d, n)$ ($2n + 1 \le 105$), and Proposition~\ref{prop:semiprime} across $155$ pairs $(p, k)$ ($5 \le p \le 47$).
 \end{itemize}
 From the repository root, the formalization and script checks can be reproduced with:
@@ -307,11 +309,11 @@ From the repository root, the formalization and script checks can be reproduced 
 
 OEIS A278847 was created by Kotesovec~\cite{OEISA278847} on November 29, 2016; in a comment dated August 19, 2021, Sun reported his prime congruence~\eqref{eq:sun-prime} and posed Conjectures~1 and~2, and on October 25, 2026 Jovovic added the $x_i = y_i = i^2$ symmetric-polynomial formula (JSON endpoint \texttt{https://oeis.org/search?q=id:A278847\&fmt=json} retrieved December 12, 2026: \texttt{revision = 47}, \texttt{time = 2026-10-26T06:48:15-04:00}, $2{,}425$ bytes, SHA-256 \texttt{6ab057d7\allowbreak 0ad7b168\allowbreak 324e4f56\allowbreak b07a494d\allowbreak 9d1c93e0\allowbreak d61fb202\allowbreak 8fbeb9b5\allowbreak b7d2f38a}). Because OEIS URLs resolve to an editable database without public immutable per-revision URLs, the entry is cited as the attributed source of the conjecture statement and no priority assertion is inferred from it.
 
-Sun's preprint~\cite[Lemma~2.2, eq.~(2.5); Theorem~1.2(ii), eq.~(1.9); and Corollary~1.1, eq.~(1.12)]{Sun21} (posted August 17, 2021; v7 dated June 6, 2022) proves the prime-modulus square-coefficient congruences, the modulo-$p^2$ permanent congruence for primes $p > 3$ with $p \nmid d$, and $\per[j^2 + d k^2]_{1 \le j,k \le (p-1)/2} \equiv (-1)^{(p+1)/2}(1 + (\frac{d}{p}))((p-1)/2)! \pmod p$ for odd primes $p \nmid d$ (whereas our unselected Lean helper \texttt{prime\_residue} formalizes only $d = 1$ modulo $p$). Note that when $p \nmid d$ and $(\frac{d}{p}) = -1$, $(2n + 1)$ divides $\per[j^2 + d k^2]_{1 \le j,k \le n}$ even though $2n + 1 = p$ is prime, whereas when $p \mid d$, $\per[j^2 + d k^2]_{1 \le j,k \le n} \equiv \per[j^2]_{1 \le j,k \le n} = (n!)^3 \not\equiv 0 \pmod p$; thus for $p \nmid d$, prime non-divisibility holds precisely when $(\frac{d}{p}) = 1$ (including $d = 1$).
+Sun's preprint~\cite[Lemma~2.2, eq.~(2.5); Theorem~1.2(ii), eq.~(1.9), and proof on p.~11; and Corollary~1.1, eq.~(1.12)]{Sun21} (version~7, dated June~6, 2022; cited specifically because version~1 of August~17, 2021 printed a different matrix order in the theorem statement while proving the half-order case) establishes the prime-modulus square-coefficient congruences, expands $\per[j^2 + d k^2]_{1 \le j,k \le (p-1)/2}$ by subset-image grouping with factorial weights $k!((p-1)/2 - k)!$ and intermediate square-symmetric coefficient products to prove the modulo-$p^2$ permanent congruence for primes $p > 3$ with $p \nmid d$, and deduces $\per[j^2 + d k^2]_{1 \le j,k \le (p-1)/2} \equiv (-1)^{(p+1)/2}(1 + (\frac{d}{p}))((p-1)/2)! \pmod p$ for odd primes $p \nmid d$ (whereas our unselected Lean helper \texttt{prime\_residue} formalizes only $d = 1$ modulo $p$). Note that when $p \nmid d$ and $(\frac{d}{p}) = -1$, $(2n + 1)$ divides $\per[j^2 + d k^2]_{1 \le j,k \le n}$ even though $2n + 1 = p$ is prime, whereas when $p \mid d$, $\per[j^2 + d k^2]_{1 \le j,k \le n} \equiv \per[j^2]_{1 \le j,k \le n} = (n!)^3 \not\equiv 0 \pmod p$; thus for $p \nmid d$, prime non-divisibility holds precisely when $(\frac{d}{p}) = 1$ (including $d = 1$).
 
 For reciprocal matrices, Guo, Li, Tao, and Wei~\cite{GLTW24} resolved Sun's root-of-unity derangement conjectures~\cite[Conjecture~4.3]{Sun21}, Yang and Zhang~\cite{YangZhang26} proved the hollow Cauchy permanent congruence modulo $p^2$ for A346934 Conjecture~2, and a September 29, 2026 Principia Math note~\cite{Principia351647} established Sun's quadratic-residue derangement congruence~\cite[Conjecture~4.4(ii)]{Sun21} (OEIS A278847 Conjecture~2). Accordingly, Conjecture~2 is outside our claims.
 
-For additive integer matrices, Ma and Zhang's manuscript~\cite{MaZhang26} stated the commutative-ring additive formula (Lemma~1), classified universal additive divisibility and its converse at full order $q - 1$ for composite $q \neq 4$ (Theorem~2 and Corollary~4), gave the intermediate-vanishing and Wilson-theorem proof of~\eqref{eq:sun-prime} (Corollary~8), and recorded in Section~5 (p.~6) that OEIS A278847 Conjecture~1 at half-order $(q - 1)/2$ is not covered; their pinned Lean~4 module \texttt{SunA346934\allowbreak Composite\allowbreak Modulus.\allowbreak lean} in \texttt{the-\allowbreak omega-\allowbreak institute/\allowbreak trureturing} formalizes specifically the odd-composite divisibility assertion $(2n + 1) \mid \per[i - j]_{1 \le i,j \le 2n}$ for full-order OEIS A346934 Conjecture~1. Beyond the cited comparisons above, novelty across unindexed, private, or concurrent work is undetermined, and no priority claim is made.
+For additive integer matrices, Ma and Zhang's manuscript~\cite{MaZhang26} stated the commutative-ring additive formula (Lemma~1), classified universal additive divisibility and its converse at full order $q - 1$ for composite $q \neq 4$ (Theorem~2 and Corollary~4), gave the intermediate-vanishing and Wilson-theorem proof of~\eqref{eq:sun-prime} (Corollary~8), and recorded in Section~5 (p.~6) that OEIS A278847 Conjecture~1 at half-order $(q - 1)/2$ is not covered; their pinned Lean~4 module \texttt{SunA346934\allowbreak Composite\allowbreak Modulus.\allowbreak lean} in \texttt{the-\allowbreak omega-\allowbreak institute/\allowbreak trureturing} (commit \texttt{becbb1db\allowbreak a03707a7\allowbreak b7a5de90\allowbreak 3db7cb31\allowbreak c686b45f}) formalizes specifically the odd-composite divisibility assertion $(2n + 1) \mid \per[i - j]_{1 \le i,j \le 2n}$ for full-order OEIS A346934 Conjecture~1. Beyond the cited comparisons above, novelty across unindexed, private, or concurrent work is undetermined, and no priority claim is made.
 
 \section{Conclusion and further directions}\label{sec:conclusion}
 
@@ -331,14 +333,14 @@ Google Antigravity (model \texttt{gemini-4-carbon}, Google DeepMind) carried out
 
 \section*{Code and data availability}
 
-The Lean~4 formalization, \texttt{comparator.json} specification, and standalone verification script are archived in the companion repository \url{https://github.com/lflowers01/oeis-a278847}.
+This manuscript is co-released in the same submission repository snapshot alongside the Lean~4 formalization (\texttt{Challenge.lean}, \texttt{Solution.lean}, \texttt{Solution/}), \texttt{comparator.json}, \texttt{formalization.yaml}, and \texttt{verify/verify\_oeis\_a278847.py}, staged for public GitHub publication at the exact submitted commit SHA in \url{https://github.com/lflowers01/oeis-a278847} prior to Palomar intake and preserved in \url{https://github.com/PalomarArchive} upon registration.
 
 \begin{thebibliography}{99}
 
 \bibitem{GLTW24}
 X.~Guo, X.~Li, Z.~Tao, and T.~Wei,
 \emph{The eigenvectors-eigenvalues identity and Sun's conjectures on determinants and permanents},
-Linear Multilinear Algebra \textbf{72} (2024), no.~6, 1071--1077.
+Linear Multilinear Algebra \textbf{72} (2024), no.~7, 1071--1077.
 \href{https://doi.org/10.1080/03081087.2023.2172380}{doi:10.1080/03081087.2023.2172380}
 
 \bibitem{OEISA278847}
@@ -349,7 +351,7 @@ V.~Kotesovec,
 \bibitem{MaZhang26}
 H.~Ma and W.~Zhang,
 \emph{Alternative proofs for Sun's difference-permanent conjectures and Kunisky--Spielman--Yu's sign identity},
-Zenodo preprint (v1 Nov.~17, 2026; v2 Nov.~23, 2026), \href{https://doi.org/10.5281/zenodo.24484829}{doi:10.5281/zenodo.24484829} (concept \href{https://doi.org/10.5281/zenodo.24484828}{doi:10.5281/zenodo.24484828}); companion Lean~4 module for odd-composite A346934 Conjecture~1 at \url{https://github.com/the-omega-institute/trureturing/blob/6c33e63a4d7fbd29c43f710a372cd82348708f12/D5/S3/Combinatorics/Permanental/SunA346934CompositeModulus.lean}.
+Zenodo preprint (v1 Nov.~17, 2026; v2 Nov.~23, 2026), \href{https://doi.org/10.5281/zenodo.24484829}{doi:10.5281/zenodo.24484829} (concept \href{https://doi.org/10.5281/zenodo.24484828}{doi:10.5281/zenodo.24484828}; v2 TeX mirror at \url{https://github.com/mathesis-papers/10.5281-zenodo.24484828-alternative-proofs-for-sun-s-difference-permanent-conjectures-and-kunisky/blob/1ba68514aa06e085e3f0f716032e7506b424150d/versions/v2/manuscript/note.tex}); companion Lean~4 module for odd-composite A346934 Conjecture~1 at \url{https://github.com/the-omega-institute/trureturing/blob/becbb1dba03707a7b7a5de903db7cb31c686b45f/D5/S3/Combinatorics/Permanental/SunA346934CompositeModulus.lean}.
 
 \bibitem{Marcus21}
 A.~W.~Marcus,
@@ -371,7 +373,7 @@ working note (Sept.~29, 2026),
 \bibitem{Sun21}
 Z.-W.~Sun,
 \emph{Arithmetic properties of some permanents},
-preprint (v1 Aug.~17, 2021; v7 June~6, 2022), \href{https://arxiv.org/abs/2108.07723v7}{arXiv:2108.07723v7}.
+preprint (version~7, June~6, 2022), \href{https://arxiv.org/abs/2108.07723v7}{arXiv:2108.07723v7}.
 
 \bibitem{YangZhang26}
 Y.~Yang and Y.~Zhang,

@@ -30,8 +30,8 @@ no public immutable per-revision URL).
 
 For `n : ℕ`, let `a(n) = per [i^2 + j^2]_{1 ≤ i, j ≤ n}` (with `a(0) = 1` for the `0 × 0`
 matrix). In his Aug 19, 2021 OEIS comment, Sun reported `a(n) ≡ (-1)^(n - 1) * 2 * n! (mod 2n + 1)`
-whenever `2n + 1` is prime (proved in `arXiv:2108.07723`, v1 Aug 17, 2021; v7 Jun 6, 2022,
-Theorem 1.2(ii), eq. (1.9), and Corollary 1.1, eq. (1.12)) and conjectured:
+whenever `2n + 1` is prime (proved at half-order `(p - 1)/2` in `arXiv:2108.07723v7`, Jun 6,
+2022, Theorem 1.2(ii), eq. (1.9), and Corollary 1.1, eq. (1.12)) and conjectured:
 
 * **Conjecture 1 (`conjecture_1`):** If `2n + 1` is composite, then `a(n) ≡ 0 (mod 2n + 1)`.
 

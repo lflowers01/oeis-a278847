@@ -1,7 +1,7 @@
 {
   "pass": true,
   "finite_permanent_agreement_checks": 192,
-  "oeis_a278847_0_10_match": true,
+  "oeis_a278847_rev47_fixture_0_10_match": true,
   "table_1_residues_0_6": [
     0,
     2,

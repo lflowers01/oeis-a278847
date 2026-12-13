@@ -35,12 +35,16 @@ coefficients of the integer generating polynomial `evenPowGenPolyInt r n`.
 
 * Rank-two permanent expansion for real matrices `[1 + u_i * v_j]` and subset-image
   permutation-counting antecedent: A. W. Marcus, *A Determinantal Identity for the Permanent
-  of a Rank 2 Matrix*, arXiv:2108.02528v1 (2021), Lemma 4.
+  of a Rank 2 Matrix*, arXiv:2108.02528v1 (Aug 5, 2021), Lemma 4.
+* Weighted half-order square-sum subset-image expansion with factorial weights
+  `k!((p - 1)/2 - k)!` and intermediate symmetric-coefficient products for
+  `per [j^2 + d * k^2]_{1 ≤ j,k ≤ (p - 1)/2}`: Z.-W. Sun, *Arithmetic properties of some
+  permanents*, arXiv:2108.07723v7 (Jun 6, 2022), proof of Theorem 1.2(ii), eq. (1.9), p. 11.
 * Commutative-ring additive permanent formula `per [x_i + y_j] = ∑_{k=0}^n k!(n - k)! e_k(x)
   e_{n-k}(y)`: H. Ma and W. Zhang, doi:10.5281/zenodo.24484829 (concept
   doi:10.5281/zenodo.24484828, v1 Nov 17, 2026; v2 Nov 23, 2026), Lemma 1; specialization to
   `x_i = y_i = i^2` in OEIS A278847 (`FORMULA`) recorded by V. Jovovic (Oct 25, 2026).
-* Subset-image permutation counting proved independently here via direct restriction to
+* Subset-image permutation counting formalized independently here via direct restriction to
   `Perm {x // x ∈ s} × Perm {x // x ∈ sᶜ}`.
 -/
 
@@ -212,7 +216,8 @@ private theorem card_perm_image_eq {n : ℕ} (s t : Finset (Fin n)) (hst : s.car
             Fintype.card_coe, Fintype.card_coe, hsc_card]
 
 /-- Universe- and `CommRing`-polymorphic permanent expansion for additive matrices
-`M_{i,j} = x_i + y_j` (Ma-Zhang, Lemma 1; antecedent in Marcus, Lemma 4). -/
+`M_{i,j} = x_i + y_j` (Ma-Zhang, Lemma 1; antecedents in Marcus, Lemma 4, and Sun,
+arXiv:2108.07723v7, proof of Theorem 1.2(ii), p. 11). -/
 theorem permanent_add_eq_sum_coeff {R : Type*} [CommRing R] (n : ℕ) (x y : Fin n → R) :
     (Matrix.of fun i j : Fin n => x i + y j).permanent =
       ∑ k ∈ Finset.range (n + 1),
@@ -360,7 +365,8 @@ private theorem prod_univ_evenPow_eq (r : ℕ) (d : ℤ) (n : ℕ) (m : ℕ) :
   rw [Finset.prod_mul_distrib, Finset.prod_const, hsc]
 
 /-- Specialization of `permanent_add_eq_sum_coeff` to `evenPowMatrix r d n`, factoring out
-`d ^ (n - k)` homogeneously for all `d : ℤ` (including `d = 0`). -/
+`d ^ (n - k)` homogeneously for all `d : ℤ` (including `d = 0`; for `r = 1`, compare Sun,
+arXiv:2108.07723v7, proof of Theorem 1.2(ii), eq. (1.9), p. 11). -/
 theorem evenPowMatrix_permanent_eq_sum (r : ℕ) (d : ℤ) (n : ℕ) :
     (evenPowMatrix r d n).permanent =
       ∑ k ∈ Finset.range (n + 1),
