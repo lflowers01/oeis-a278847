@@ -73,6 +73,7 @@ More generally, for every integer `r ≥ 1` and every integer weight `d ∈ ℤ`
 | [`paper/oeis-a278847.tex`](paper/oeis-a278847.tex) | LaTeX source for `oeis-a278847.pdf` |
 | [`paper/oeis-a278847.md`](paper/oeis-a278847.md) | Markdown companion summary of the mathematical paper |
 | [`CITATION.cff`](CITATION.cff) | Academic citation metadata |
+| [`.zenodo.json`](.zenodo.json) | Zenodo archival metadata |
 | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) | Pinned Palomar mechanical preflight workflow |
 
 ---

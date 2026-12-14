@@ -25,22 +25,38 @@
     {
       "identifier": "https://github.com/lflowers01/oeis-a278847",
       "relation": "isSupplementTo",
-      "resource_type": "software"
+      "resource_type": "software",
+      "scheme": "url"
     },
     {
       "identifier": "https://oeis.org/A278847",
       "relation": "references",
-      "resource_type": "other"
+      "resource_type": "other",
+      "scheme": "url"
     },
     {
       "identifier": "https://arxiv.org/abs/2108.07723v7",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-preprint",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2108.02528v1",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "url"
     },
     {
       "identifier": "10.5281/zenodo.24484829",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/the-omega-institute/trureturing/blob/becbb1dba03707a7b7a5de903db7cb31c686b45f/D5/S3/Combinatorics/Permanental/SunA346934CompositeModulus.lean",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "url"
     }
   ]
 }
