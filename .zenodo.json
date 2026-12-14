@@ -1,0 +1,46 @@
+{
+  "title": "Composite-Modulus Divisibility of Half-Order Even-Power Additive Permanents and Zhi-Wei Sun's Conjecture on OEIS A278847",
+  "description": "Lean 4 (v4.36.0, Mathlib v4.36.0) formalization, 9-page companion paper, and standalone Python reproducibility checker proving Zhi-Wei Sun's August 19, 2021 composite-modulus permanent conjecture on OEIS A278847 (sequence by Vaclav Kotesovec, November 29, 2016): whenever 2n + 1 is composite, 2n + 1 divides the half-order square-sum permanent a(n) = per[i^2 + j^2]_{1 <= i, j <= n} (OeisA278847.conjecture_1). Together with Sun's prime congruence and a(0) = 1, this gives the all-n primality criterion (2n + 1) | a(n) iff 2n + 1 is not prime (OeisA278847.dvd_iff_not_prime), and extends composite divisibility to per[i^(2r) + d*j^(2r)]_{1 <= i, j <= n} for all integers r >= 1 and d in Z (OeisA278847.evenPowMatrix_permanent_dvd_of_composite). Directed and maintained by Lucas Daniel Flowers (Purdue University) with AI assistance from Google Antigravity (gemini-4-carbon, Google DeepMind) and read-only audits by OpenAI Codex CLI (gpt-6.2-sol).",
+  "upload_type": "software",
+  "publication_date": "2026-12-12",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Flowers, Lucas Daniel",
+      "affiliation": "Purdue University"
+    }
+  ],
+  "keywords": [
+    "matrix permanent",
+    "modular congruences",
+    "elementary symmetric polynomials",
+    "OEIS A278847",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lflowers01/oeis-a278847",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://oeis.org/A278847",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2108.07723v7",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24484829",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
