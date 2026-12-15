@@ -1,6 +1,6 @@
 # Lean 4 Proof of Zhi-Wei Sun's Composite-Modulus Conjecture for OEIS A278847
 
-[![Palomar Mechanical Preflight](https://github.com/lflowers01/oeis-a278847/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/lflowers01/oeis-a278847/actions/workflows/palomar-preflight.yml)
+[![Palomar Mechanical Preflight](https://github.com/lflowers01/oeis-a278847/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/lflowers01/oeis-a278847/actions/workflows/palomar-preflight.yml) [![Palomar registered](https://img.shields.io/badge/Palomar-registered%20%C2%B7%20PALOMAR--2026--12--15--000049-2ea44f)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000049) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25248546.svg)](https://doi.org/10.5281/zenodo.25248546)
 
 **Author & Maintainer:** Lucas Daniel Flowers (Purdue University, `lflowers01`)  
 **AI Co-Investigator & Formalization System:** Google Antigravity (`gemini-4-carbon`, Google DeepMind, via T3 Code)  
